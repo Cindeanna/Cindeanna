@@ -180,7 +180,8 @@ fetch("floodzones.geojson")
     console.error("Error loading flood zones:", error);
   });
 
-  // Roads
+  // San Marcos Roads
+  let roadsData = null;
   fetch("Roads.geojson")
    .then(response => {
      if (!response.ok) {
@@ -189,7 +190,8 @@ fetch("floodzones.geojson")
      return response.json();
    })
    .then(data => {
-     var roadsLayer = L.geoJSON(data, {
+     roadsData = data;
+      var roadsLayer = L.geoJSON(data, {
        style: function(feature) {
          return {
            color: "#666666",
@@ -198,18 +200,32 @@ fetch("floodzones.geojson")
          };
        },
        onEachFeature: function(feature, layer) {
-         var roadName = feature.properties.FULLSTREET || "Unnamed Road";
-         var roadType = feature.properties.ROAD_TYPE || "Unknown";
-         var speedLimit = feature.properties.SPEEDLIMIT || "Unknown";
+            var roadName = feature.properties.FULLSTREET || "Unnamed Road";
+            layer.bindPopup("<b>Road:</b> " + roadName);
+        }
+    }).addTo(map);
+})
+.catch(error => console.error("Error loading roads:", error));
 
-         layer.bindPopup(
-           "<b>Road:</b> " + roadName +
-           "<br><b>Road Type:</b> " + roadType +
-           "<br><b>Speed Limit:</b> " + speedLimit + " mph"
-         );
-       }
-     }).addTo(map);
-   })
-   .catch(error => {
-     console.error("Error loading roads:", error);
-   });
+//
+function calculateFloodZoneRoads() {
+    if (!roadsData || !floodZoneData) {
+        document.getElementById("result").innerHTML =
+            "Flood zone or road data is still loading.";
+        return;
+    }
+    let intersectingRoads = [];
+    roadsData.features.forEach(function(road) {
+        floodZoneData.features.forEach(function(zone) {
+            if (turf.booleanIntersects(road, zone)) {
+                intersectingRoads.push({
+                    road: road.properties.FULLSTREET || "Unnamed Road",
+                    floodZone: zone.properties.FLD_ZONE || "Unknown"
+                });
+            }
+        });
+    });
+    document.getElementById("result").innerHTML =
+        "Road segments intersecting flood zones: " +
+        intersectingRoads.length;
+    }
