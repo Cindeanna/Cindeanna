@@ -74,6 +74,7 @@ h1 {
 #locateBtn:hover {
   background-color: #28627b;
 }
+
 /* GPS location status*/
 #locationStatus {
   position: absolute;
@@ -83,4 +84,28 @@ h1 {
   background-color: white;
   padding: 8px;
   border-radius: 5px;
+}
+
+/* Roads intersecting floodzone button */
+#intersectRoadsBtn {
+    position: absolute;
+    top: 70px;
+    left: 180px;
+    z-index: 1000;
+    background-color: #173b4d;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#intersectRoadsBtn:hover {
+    background-color: #28627b;
+}
+
+#floodZoneresult {
+    margin-top: 10px;
+    font-weight: bold;
 }
