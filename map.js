@@ -161,6 +161,7 @@ fetch("floodzones.geojson")
   .then(response => response.json())
   .then(data => {
     floodZoneData = data;
+    console.log("Flood zones loaded:", floodZoneData.features.length);
     L.geoJSON(data, {
       style: function(feature) {
         const zone = feature.properties.FLD_ZONE;
@@ -203,6 +204,7 @@ let roadsData = null;
   })
   .then(data => {
     roadsData = data;
+    console.log("Roads loaded:", roadsData.features.length);
     L.geoJSON(data, {
       style: function(feature) {
         return {
@@ -222,32 +224,64 @@ let roadsData = null;
     console.error("Error loading roads:", error);
   });
 
-//roads intersecting flood zones
 // Roads intersecting flood zones
 function calculateFloodZoneRoads() {
-    if (!roadsData || !floodZoneData) {
-        document.getElementById("result").innerHTML =
-            "Flood zone or road data is still loading.";
-        return;
-    }
-    let intersectingRoads = [];
-    roadsData.features.forEach(function(road) {
-        floodZoneData.features.forEach(function(zone) {
-            if (turf.booleanIntersects(road, zone)) {
-                intersectingRoads.push({
-                    road: road.properties.FULLSTREET || "Unnamed Road",
-                    floodZone: zone.properties.FLD_ZONE || "Unknown"
-                });
-            }
-        });
-    });
-    document.getElementById("result").innerHTML =
-        "Road segments intersecting flood zones: " +
-        intersectingRoads.length;
-}
-document.getElementById("floodRoadsBtn").addEventListener("click", function() {
+  if (!roadsData || !floodZoneData) {
+      document.getElementById("result").innerHTML =
+          "Road or flood zone data is still loading.";
+      return;
+  }
+  document.getElementById("result").innerHTML =
+      "Calculating road intersections...";
+  let intersectingRoads = [];
+  let roadIndex = 0;
+  const batchSize = 10;
+  const roadBoxes = roadsData.features.map(road =>
+      turf.bbox(road)
+  );
+  const floodBoxes = floodZoneData.features.map(zone =>
+      turf.bbox(zone)
+  );
+  function boxesOverlap(a, b) {
+      return !(
+          a[2] < b[0] ||
+          a[0] > b[2] ||
+          a[3] < b[1] ||
+          a[1] > b[3]
+      );
+  }
+  function processBatch() {
+      const end = Math.min(
+          roadIndex + batchSize,
+          roadsData.features.length
+      );
+      for (; roadIndex < end; roadIndex++) {
+          const road = roadsData.features[roadIndex];
+          floodZoneData.features.forEach(function(zone, i) {
+              if (boxesOverlap(roadBoxes[roadIndex], floodBoxes[i])) {
+                  if (turf.booleanIntersects(road, zone)) {
+                      intersectingRoads.push({
+                          road: road.properties.FULLSTREET || "Unnamed Road",
+                          floodZone: zone.properties.FLD_ZONE || "Unknown"
+                      });
+                  }
+              }
+          });
+      }
+      if (roadIndex < roadsData.features.length) {
+          setTimeout(processBatch, 0);
+      } else {
+          document.getElementById("result").innerHTML =
+              "Road segments intersecting flood zones: " +
+              intersectingRoads.length;
+          console.log("Intersecting roads:", intersectingRoads);
+      }
+  }
+  processBatch();
+  }
+  document.getElementById("floodRoadsBtn").addEventListener("click", function() {
     calculateFloodZoneRoads();
-});
+  });
 
 // Map Layers Control
 var baseMaps = {
