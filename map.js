@@ -1,4 +1,9 @@
-var map = L.map('map').setView([29.8884, -97.9384], 14);
+var map = L.map('map', {
+    zoomControl: false
+}).setView([29.8884, -97.9384], 14);
+L.control.zoom({
+  position: 'topright'
+}).addTo(map);
  var mapLink = '<a href="https://www.openstreetmap.org">OpenStreetMap</a>';
  var osmLayer = L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -221,7 +226,7 @@ let roadsData = null;
 // Roads intersecting flood zones
 function calculateFloodZoneRoads() {
     if (!roadsData || !floodZoneData) {
-      document.getElementById("result").innerHTML =
+        document.getElementById("result").innerHTML =
             "Flood zone or road data is still loading.";
         return;
     }
@@ -244,7 +249,7 @@ document.getElementById("floodRoadsBtn").addEventListener("click", function() {
     calculateFloodZoneRoads();
 });
 
-  // Map Layers Control
+// Map Layers Control
 var baseMaps = {
     "OpenStreetMap": osmLayer
 };
