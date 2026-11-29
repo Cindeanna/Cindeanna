@@ -297,3 +297,32 @@ var overlayMaps = {
 L.control.layers(baseMaps, overlayMaps, {
     collapsed: true
 }).addTo(map);
+
+//Legend
+  var legend = L.control({
+    position: 'bottomright'
+  });
+  legend.onAdd = function (map) {
+    var div = L.DomUtil.create('div', 'info legend');
+    div.innerHTML = `
+      <h4>Flood Hazard Legend</h4>
+      <div>
+          <i style="background: #991b1b"></i>
+          Floodway
+      </div>
+      <div>
+          <i style="background: #ef4444"></i>
+          High Risk (1% Annual Chance)
+      </div>
+      <div>
+          <i style="background: #eab308"></i>
+          Moderate Risk (0.2% Annual Chance)
+      </div>
+      <div>
+          <i style="background: #9ca3af"></i>
+          Other Flood Hazard Areas
+      </div>
+  `;
+  return div;
+};
+legend.addTo(map);

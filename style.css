@@ -108,3 +108,25 @@ body {
   padding: 8px;
   border-radius: 5px;
 }
+
+.legend {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    line-height: 24px;
+    color: #333;
+    font-size: 12px;
+}
+.legend h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.legend i {
+    width: 18px;
+    height: 18px;
+    float: left;
+    margin-right: 8px;
+    opacity: 0.8;
+}
