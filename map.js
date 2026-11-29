@@ -312,11 +312,11 @@ L.control.layers(baseMaps, overlayMaps, {
       </div>
       <div>
           <i style="background: #ef4444"></i>
-          High Risk (1% Annual Chance)
+          High Risk 
       </div>
       <div>
           <i style="background: #eab308"></i>
-          Moderate Risk (0.2% Annual Chance)
+          Moderate Risk
       </div>
       <div>
           <i style="background: #9ca3af"></i>
