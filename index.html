@@ -12,27 +12,27 @@
   <div id="header">
     <h1>Flood Alert</h1>
   </div>
-  <button id="locateBtn">Find My Location</button>
-    <p id="locationStatus" role="status"></p>
-    <p id="result"></p>
-    <button id="intersectRoadsBtn" onclick="calculateFloodZoneRoads()">
-            Roads Intersecting Flood Zones
-    </button>
-   <div id="floodZoneResult"></div>
-    <div id="map"></div>
+  <div id = "toolbar">
     <div class="about-us">
-    <div id="result"></div>
       <button class="dropbtn">About Us</button>
       <div class="dropdown-content">
         <a href="https://cindyfig.github.io/jtq4.github.io/" target="_blank">Cindy</a>
         <a href= "https://deannag890.gitub.io/" target="_blank">Deanna</a>
       </div>
     </div>
+    <button id="floodRoadsBtn">
+        Roads Intersecting Flood Zones
+    </button>
+  </div>
 
+  <div id = "map-container">
+    <div id="map"></div>
+      <button id="locateBtn">Find My Location</button>
+        <p id="locationStatus" role="status"></p>
+        <p id="result"></p>
+  </div>
     <script src="https://unpkg.com/leaflet@1.9.1/dist/leaflet.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
-
     <script src="map.js"></script>
 </body>
 </html>

@@ -2,66 +2,89 @@ body {
     padding: 0;
     margin: 0;
 }
-html, body, #map {
-    height: 100%;
-    width: 100%;
-}
 
-h1 {
-  text-align: center;
-  color: #636363;
-  padding: 5px;
+#header {
+  background-color: #abd9e9;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+#header h1 {
   margin: 0;
 }
 
+#toolbar {
+  background-color: #bdbdbd;
+  min-height: 60px;
+  padding: 5px 25px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+  z-index: 1001;
+}
+
+#toolbar button {
+    background-color: #f0f0f0;
+    color: black;
+    border: none;
+    width: 250px;
+    height: 45px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#toolbar button:hover {
+    background-color: #ddd;
+}
+/* ABOUT US DROPDOWN */
 .about-us {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 1000;
-
+    position: relative;
 }
-
-.dropbtn {
-  background-color: white;
-  color: black;
-  padding: 10px;
-  border: 1px solid #ccc;
-  cursor: pointer;
-}
-
 .dropdown-content {
-  display: none;
-  position: absolute;
-  right: 0;
-  background-color: white;
-  min-width: 180px;
-  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    min-width: 250px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    z-index: 1002;
 }
-
 .dropdown-content a {
-  display: block;
-  padding: 10px;
-  color: black;
-  text-decoration: none;
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
 }
-
-.dropdown-content a: hover {
-  background-color: #ddd;
+.dropdown-content a:hover {
+    background-color: #ddd;
 }
 .about-us:hover .dropdown-content {
-  display: block;
+    display: block;
 }
 
-
-#header {
-  background-color: #abd9e9
+#map-container {
+    position: relative;
+    width: 100%;
 }
 
+/* MAP */
+#map {
+    width: 100%;
+    height: calc(100vh - 150px);
+}
 /* Geolocation Button */
 #locateBtn {
   position: absolute;
-  top:70px;
+  top:30px;
   left: 10px;
   z-index: 1000;
   background-color: #173b4d;
@@ -84,28 +107,4 @@ h1 {
   background-color: white;
   padding: 8px;
   border-radius: 5px;
-}
-
-/* Roads intersecting floodzone button */
-#intersectRoadsBtn {
-    position: absolute;
-    top: 70px;
-    left: 180px;
-    z-index: 1000;
-    background-color: #173b4d;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-#intersectRoadsBtn:hover {
-    background-color: #28627b;
-}
-
-#floodZoneresult {
-    margin-top: 10px;
-    font-weight: bold;
 }
