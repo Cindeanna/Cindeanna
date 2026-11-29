@@ -198,7 +198,7 @@ fetch("floodzones.geojson")
    })
    .then(data => {
      roadsData = data;
-      var roadsLayer = L.geoJSON(data, {
+      L.geoJSON(data, {
        style: function(feature) {
          return {
            color: "#666666",
@@ -212,7 +212,11 @@ fetch("floodzones.geojson")
         }
     }).addTo(roadsLayer);
 })
-.catch(error => console.error("Error loading roads:", error));
+    console.log("Roads successfully loaded:", roadsData);
+})
+.catch(error => {
+    console.error("Error loading roads:", error);
+});
 
 //
 function calculateFloodZoneRoads() {
