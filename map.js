@@ -305,7 +305,7 @@ L.control.layers(baseMaps, overlayMaps, {
   legend.onAdd = function (map) {
     var div = L.DomUtil.create('div', 'info legend');
     div.innerHTML = `
-      <h4>Flood Hazard Legend</h4>
+      <h4> Legend</h4>
       <div>
           <i style="background: #991b1b"></i>
           Floodway
