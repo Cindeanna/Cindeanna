@@ -6,6 +6,13 @@ L.tileLayer(
     maxZoom: 18,
 }).addTo(map);
 
+// Layer groups
+var riverLayer = L.layerGroup().addTo(map);
+var bufferLayer = L.layerGroup().addTo(map);
+var waterwaysLayer = L.layerGroup().addTo(map);
+var floodZonesLayer = L.layerGroup().addTo(map);
+var roadsLayer = L.layerGroup().addTo(map);
+
 //buffer
 function createRiverBuffer(){
   var riverLine = turf.lineString([
@@ -32,7 +39,7 @@ function createRiverBuffer(){
       fillColor: 'blue',
       fillOpacity: 0.25
     }
-  }).addTo(map);
+  }).addTo(bufferLayer);
 }
 createRiverBuffer();
 //pointToLineDistance
@@ -137,7 +144,7 @@ fetch("waterways.geojson")
         weight: 3,
         opacity: 0.9
       }
-    }).addTo(map);
+    }).addTo(waterwaysLayer);
   })
   .catch(error => {
     console.error("Error loading waterways:", error);
@@ -174,7 +181,7 @@ fetch("floodzones.geojson")
           fillOpacity: opacity
         };
       }
-    }).addTo(map);
+    }).addTo(floodZonesLayer);
   })
   .catch(error => {
     console.error("Error loading flood zones:", error);
@@ -203,7 +210,7 @@ fetch("floodzones.geojson")
             var roadName = feature.properties.FULLSTREET || "Unnamed Road";
             layer.bindPopup("<b>Road:</b> " + roadName);
         }
-    }).addTo(map);
+    }).addTo(roadsLayer);
 })
 .catch(error => console.error("Error loading roads:", error));
 
@@ -229,3 +236,17 @@ function calculateFloodZoneRoads() {
         "Road segments intersecting flood zones: " +
         intersectingRoads.length;
     }
+  // Map Layers Control
+var baseMaps = {
+    "OpenStreetMap": map
+};
+var overlayMaps = {
+    "River": riverLayer,
+    "River Buffer (500 ft)": bufferLayer,
+    "Waterways": waterwaysLayer,
+    "FEMA Flood Zones": floodZonesLayer,
+    "Roads": roadsLayer
+};
+L.control.layers(baseMaps, overlayMaps, {
+    collapsed: true
+}).addTo(map);
