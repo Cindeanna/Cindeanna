@@ -1,6 +1,6 @@
-var osmLayer = L.map('map').setView([29.8884, -97.9384], 14);
+var map = L.map('map').setView([29.8884, -97.9384], 14);
  var mapLink = '<a href="https://www.openstreetmap.org">OpenStreetMap</a>';
-L.tileLayer(
+ var osmLayer = L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; ' + mapLink + ' Contributors',
     maxZoom: 18,
@@ -71,7 +71,7 @@ locateBtn.addEventListener("click", function () {
   return;
 }
 if (watchId !== null) {
-  navigator.geoloaction.clearWatch(WatchId);
+  navigator.geolocation.clearWatch(WatchId);
   watchId = null;
   locateBtn.textContent = "Track My Location";
   locationStatus.textContent = "Location tracking stopped.";
@@ -218,12 +218,10 @@ let roadsData = null;
   });
 
 //roads intersecting flood zones
+// Roads intersecting flood zones
 function calculateFloodZoneRoads() {
-  document.getElementById("floodRoadsBtn").addEventListener("click", function() {
-    calculateFloodZoneRoads();
-});
     if (!roadsData || !floodZoneData) {
-        document.getElementById("result").innerHTML =
+      document.getElementById("result").innerHTML =
             "Flood zone or road data is still loading.";
         return;
     }
@@ -241,7 +239,11 @@ function calculateFloodZoneRoads() {
     document.getElementById("result").innerHTML =
         "Road segments intersecting flood zones: " +
         intersectingRoads.length;
-    }
+}
+document.getElementById("floodRoadsBtn").addEventListener("click", function() {
+    calculateFloodZoneRoads();
+});
+
   // Map Layers Control
 var baseMaps = {
     "OpenStreetMap": osmLayer
