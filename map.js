@@ -1,5 +1,5 @@
-var map = L.map('map').setView([29.8884, -97.9384], 14);
- var mapLink = '<a href="https://wwww.openstreetmap.org">OpenStreetMap</a>';
+var osmLayer = L.map('map').setView([29.8884, -97.9384], 14);
+ var mapLink = '<a href="https://www.openstreetmap.org">OpenStreetMap</a>';
 L.tileLayer(
     'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; ' + mapLink + ' Contributors',
@@ -187,39 +187,41 @@ fetch("floodzones.geojson")
     console.error("Error loading flood zones:", error);
   });
 
-  // San Marcos Roads
-  let roadsData = null;
+// San Marcos Roads
+let roadsData = null;
   fetch("Roads.geojson")
-   .then(response => {
-     if (!response.ok) {
-       throw new Error("Could not load Roads.geojson");
-     }
-     return response.json();
-   })
-   .then(data => {
-     roadsData = data;
-      L.geoJSON(data, {
-       style: function(feature) {
-         return {
-           color: "#666666",
-           weight: 2,
-           opacity: 0.7
-         };
-       },
-       onEachFeature: function(feature, layer) {
-            var roadName = feature.properties.FULLSTREET || "Unnamed Road";
-            layer.bindPopup("<b>Road:</b> " + roadName);
-        }
+    .then(response => {
+      if (!response.ok) {
+      throw new Error("Could not load Roads.geojson");
+    }
+    return response.json();
+  })
+  .then(data => {
+    roadsData = data;
+    L.geoJSON(data, {
+      style: function(feature) {
+        return {
+          color: "#666666",
+          weight: 2,
+          opacity: 0.7
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        var roadName = feature.properties.FULLSTREET || "Unnamed Road";
+        layer.bindPopup("<b>Road:</b> " + roadName);
+      }
     }).addTo(roadsLayer);
-})
     console.log("Roads successfully loaded:", roadsData);
-})
-.catch(error => {
+  })
+  .catch(error => {
     console.error("Error loading roads:", error);
-});
+  });
 
-//
+//roads intersecting flood zones
 function calculateFloodZoneRoads() {
+  document.getElementById("floodRoadsBtn").addEventListener("click", function() {
+    calculateFloodZoneRoads();
+});
     if (!roadsData || !floodZoneData) {
         document.getElementById("result").innerHTML =
             "Flood zone or road data is still loading.";
@@ -242,7 +244,7 @@ function calculateFloodZoneRoads() {
     }
   // Map Layers Control
 var baseMaps = {
-    "OpenStreetMap": map
+    "OpenStreetMap": osmLayer
 };
 var overlayMaps = {
     "River": riverLayer,
