@@ -100,7 +100,7 @@ function showError(error) {
         "An unknown error occurred.";
   }
   if (watchId !== null) {
-    navigator.geolocation.clearWatch(WatchId);
+    navigator.geolocation.clearWatch(watchId);
     watchId = null;
   }
   locateBtn.textContent = "Track My Location";

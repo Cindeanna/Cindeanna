@@ -18,9 +18,9 @@ body {
 #toolbar {
   background-color: #bdbdbd;
   min-height: 60px;
-  padding: 5px 25px;
+  padding: 5px 10px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 20px;
   box-sizing: border-box;
@@ -28,7 +28,6 @@ body {
   position: relative;
   z-index: 1001;
 }
-
 #toolbar button {
     background-color: #f0f0f0;
     color: black;
@@ -40,7 +39,6 @@ body {
     border-radius: 5px;
     cursor: pointer;
 }
-
 #toolbar button:hover {
     background-color: #ddd;
 }
@@ -145,7 +143,7 @@ body {
 }
 /* Search input */
 #search-container .leaflet-control-geocoder-form input {
-    width: 260px;
+    width: 400px;
     height: 42px;
     padding: 0 12px;
     font-size: 16px;
