@@ -26,6 +26,8 @@ document.getElementById("search-container")
 var waterwaysLayer = L.layerGroup().addTo(map);
 var floodZonesLayer = L.layerGroup().addTo(map);
 var roadsLayer = L.layerGroup().addTo(map);
+var addressesLayer = L.layerGroup().addTo(map);
+var floodAddressesLayer = L.layerGroup().addTo(map);
 
 //Geolocation shi
 let locationMarker;
@@ -211,6 +213,79 @@ fetch("floodzones.geojson")
     console.error("Error loading flood zones:", error);
   });
 
+//addresses
+  fetch('addresses.geojson')
+      .then(response => response.json())
+      .then(data => {
+          addressData = data;
+          L.geoJSON(addressData, {
+              pointToLayer: function(feature, latlng) {
+                  return L.circleMarker(latlng, {
+                      radius: 4,
+                      color: '#2563eb',
+                      fillColor: '#60a5fa',
+                      fillOpacity: 0.8
+                  });
+              }
+          }).addTo(addressesLayer);
+          checkAddressesInFloodZones();
+      })
+      .catch(error => {
+          console.error('Error loading address data:', error);
+      });
+
+//addressspatialanalysis
+      function checkAddressesInFloodZones() {
+          if (!addressData || !floodZoneData) {
+              console.log('Address or flood zone data is still loading.');
+              return;
+          }
+          // Clear previous results
+          floodAddressesLayer.clearLayers();
+          var addressesInFloodZones = [];
+          // Loop through every address point
+          addressData.features.forEach(function(address) {
+              // Check the address against every FEMA flood zone
+              floodZoneData.features.forEach(function(zone) {
+                  if (turf.booleanPointInPolygon(address, zone)) {
+                      addressesInFloodZones.push({
+                          address: address,
+                          floodZone: zone.properties.FLD_ZONE
+                      });
+                  }
+              });
+          });
+
+          // Display addresses found inside flood zones
+          addressesInFloodZones.forEach(function(result) {
+              var address = result.address;
+              var floodZone = result.floodZone;
+              L.circleMarker(
+                  [
+                      address.geometry.coordinates[1],
+                      address.geometry.coordinates[0]
+                  ],
+                  {
+                      radius: 7,
+                      color: '#991b1b',
+                      fillColor: '#ef4444',
+                      fillOpacity: 1
+                  }
+              )
+              .bindPopup(
+                  '<b>Address:</b> ' +
+                  (address.properties.ADDRESS || 'Address unavailable') +
+                  '<br><b>Flood Zone:</b> ' + floodZone
+              )
+              .addTo(floodAddressesLayer);
+
+          });
+          console.log(
+              'Addresses inside FEMA flood zones:',
+              addressesInFloodZones.length
+          );
+      }
+
 // San Marcos Roads
 let roadsData = null;
   fetch("Roads.geojson")
@@ -309,6 +384,8 @@ var overlayMaps = {
     "Waterways": waterwaysLayer,
     "FEMA Flood Zones": floodZonesLayer,
     "Roads": roadsLayer,
+    "All Addresses": addressesLayer,
+    "Addresses in Flood Zones": floodAddressesLayer
 };
 L.control.layers(baseMaps, overlayMaps, {
     collapsed: true
