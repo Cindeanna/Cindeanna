@@ -43,7 +43,7 @@ locateBtn.addEventListener("click", function () {
   return;
 }
 if (watchId !== null) {
-  navigator.geolocation.clearWatch(WatchId);
+  navigator.geolocation.clearWatch(watchId);
   watchId = null;
   locateBtn.textContent = "Track My Location";
   locationStatus.textContent = "Location tracking stopped.";
@@ -104,59 +104,6 @@ function showError(error) {
     watchId = null;
   }
   locateBtn.textContent = "Track My Location";
-}
-
-//geolocation buufer
-function checkFloodZone(latitude, longitude) {
-    if (!floodZoneData) {
-        document.getElementById("result").textContent =
-            "Flood zone data is still loading.";
-        return;
-    }
-    // Create a point from user's location
-    var userPoint = turf.point([longitude, latitude]);
-    // Create a 500-foot buffer
-    var locationBuffer = turf.buffer(userPoint, 500, {
-        units: 'feet'
-    });
-    // Remove previous buffer and highlighted zones
-    locationBufferLayer.clearLayers();
-    nearbyFloodZonesLayer.clearLayers();
-    // Display buffer on map
-    L.geoJSON(locationBuffer, {
-        style: {
-            color: "#2563eb",
-            weight: 2,
-            fillColor: "#60a5fa",
-            fillOpacity: 0.25
-        }
-    }).addTo(locationBufferLayer);
-
-    // Find flood zones intersecting the buffer
-    var nearbyZones = [];
-    floodZoneData.features.forEach(function(zone) {
-        if (turf.booleanIntersects(locationBuffer, zone)) {
-            nearbyZones.push(zone);
-            L.geoJSON(zone, {
-                style: {
-                    color: "#dc2626",
-                    weight: 3,
-                    fillColor: "#ef4444",
-                    fillOpacity: 0.5
-                }
-            }).addTo(nearbyFloodZonesLayer);
-        }
-    });
-    // Display results
-    if (nearbyZones.length > 0) {
-        document.getElementById("result").textContent =
-            nearbyZones.length +
-            " FEMA flood zone(s) found within 500 feet of your location.";
-    } else {
-        document.getElementById("result").textContent =
-            "No FEMA flood zones found within 500 feet of your location.";
-    }
-    console.log("Nearby flood zones:", nearbyZones);
 }
 
 //San Mo Waterways
@@ -235,56 +182,54 @@ fetch("floodzones.geojson")
       });
 
 //addressspatialanalysis
-      function checkAddressesInFloodZones() {
-          if (!addressData || !floodZoneData) {
-              console.log('Address or flood zone data is still loading.');
-              return;
-          }
-          // Clear previous results
-          floodAddressesLayer.clearLayers();
-          var addressesInFloodZones = [];
-          // Loop through every address point
-          addressData.features.forEach(function(address) {
-              // Check the address against every FEMA flood zone
-              floodZoneData.features.forEach(function(zone) {
-                  if (turf.booleanPointInPolygon(address, zone)) {
-                      addressesInFloodZones.push({
-                          address: address,
-                          floodZone: zone.properties.FLD_ZONE
-                      });
+  function checkAddressesInFloodZones() {
+      if (!addressData || !floodZoneData) {
+            console.log('Address or flood zone data is still loading.');
+            return;
+        }
+        // Clear previous results
+        floodAddressesLayer.clearLayers();
+        var addressesInFloodZones = [];
+        // Loop through every address point
+        addressData.features.forEach(function(address) {
+            // Check the address against every FEMA flood zone
+            floodZoneData.features.forEach(function(zone) {
+                if (turf.booleanPointInPolygon(address, zone)) {
+                    addressesInFloodZones.push({
+                        address: address,
+                        floodZone: zone.properties.FLD_ZONE
+                    });
+                }
+            });
+        });
+        // Display addresses found inside flood zones
+        addressesInFloodZones.forEach(function(result) {
+            var address = result.address;
+            var floodZone = result.floodZone;
+            L.circleMarker(
+                [
+                    address.geometry.coordinates[1],
+                    address.geometry.coordinates[0]
+                ],
+                {
+                    radius: 7,
+                    color: '#991b1b',
+                    fillColor: '#ef4444',
+                    fillOpacity: 1
                   }
-              });
-          });
-
-          // Display addresses found inside flood zones
-          addressesInFloodZones.forEach(function(result) {
-              var address = result.address;
-              var floodZone = result.floodZone;
-              L.circleMarker(
-                  [
-                      address.geometry.coordinates[1],
-                      address.geometry.coordinates[0]
-                  ],
-                  {
-                      radius: 7,
-                      color: '#991b1b',
-                      fillColor: '#ef4444',
-                      fillOpacity: 1
-                  }
-              )
-              .bindPopup(
-                  '<b>Address:</b> ' +
-                  (address.properties.ADDRESS || 'Address unavailable') +
-                  '<br><b>Flood Zone:</b> ' + floodZone
-              )
-              .addTo(floodAddressesLayer);
-
-          });
-          console.log(
-              'Addresses inside FEMA flood zones:',
-              addressesInFloodZones.length
-          );
-      }
+            )
+            .bindPopup(
+                '<b>Address:</b> ' +
+                (address.properties.ADDRESS || 'Address unavailable') +
+                '<br><b>Flood Zone:</b> ' + floodZone
+            )
+            .addTo(floodAddressesLayer);
+        });
+        console.log(
+            'Addresses inside FEMA flood zones:',
+            addressesInFloodZones.length
+        );
+    }
 
 // San Marcos Roads
 let roadsData = null;
@@ -315,65 +260,6 @@ let roadsData = null;
   })
   .catch(error => {
     console.error("Error loading roads:", error);
-  });
-
-// Roads intersecting flood zones
-function calculateFloodZoneRoads() {
-  if (!roadsData || !floodZoneData) {
-      document.getElementById("result").innerHTML =
-          "Road or flood zone data is still loading.";
-      return;
-  }
-  document.getElementById("result").innerHTML =
-      "Calculating road intersections...";
-  let intersectingRoads = [];
-  let roadIndex = 0;
-  const batchSize = 10;
-  const roadBoxes = roadsData.features.map(road =>
-      turf.bbox(road)
-  );
-  const floodBoxes = floodZoneData.features.map(zone =>
-      turf.bbox(zone)
-  );
-  function boxesOverlap(a, b) {
-      return !(
-          a[2] < b[0] ||
-          a[0] > b[2] ||
-          a[3] < b[1] ||
-          a[1] > b[3]
-      );
-  }
-  function processBatch() {
-      const end = Math.min(
-          roadIndex + batchSize,
-          roadsData.features.length
-      );
-      for (; roadIndex < end; roadIndex++) {
-          const road = roadsData.features[roadIndex];
-          floodZoneData.features.forEach(function(zone, i) {
-              if (boxesOverlap(roadBoxes[roadIndex], floodBoxes[i])) {
-                  if (turf.booleanIntersects(road, zone)) {
-                      intersectingRoads.push({
-                          road: road.properties.FULLSTREET || "Unnamed Road",
-                          floodZone: zone.properties.FLD_ZONE || "Unknown"
-                      });
-                  }
-              }
-          });
-      }
-      if (roadIndex < roadsData.features.length) {
-          setTimeout(processBatch, 0);
-      } else {
-          document.getElementById("result").innerHTML =
-              "Road segments intersecting flood zones: " +
-              intersectingRoads.length;
-          console.log("Intersecting roads:", intersectingRoads);
-      }
-  }
-  processBatch();
-  }
-  document.getElementById("floodRoadsBtn").addEventListener("click", function() {
-    calculateFloodZoneRoads();
   });
 
 // Map Layers Control
