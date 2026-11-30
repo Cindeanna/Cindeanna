@@ -11,57 +11,22 @@ L.control.zoom({
     maxZoom: 18,
 }).addTo(map);
 
+// Search Control
+var searchControl = L.Control.geocoder({
+    placeholder: 'Search for a location...',
+    defaultMarkGeocode: true,
+    collapsed: false,
+    geocoder: L.Control.Geocoder.nominatim()
+});
+var searchContainer = searchControl.onAdd(map);
+document.getElementById("search-container")
+    .appendChild(searchContainer);
+
 // Layer groups
-var riverLayer = L.layerGroup().addTo(map);
-var bufferLayer = L.layerGroup().addTo(map);
 var waterwaysLayer = L.layerGroup().addTo(map);
 var floodZonesLayer = L.layerGroup().addTo(map);
 var roadsLayer = L.layerGroup().addTo(map);
 
-//buffer
-function createRiverBuffer(){
-  var riverLine = turf.lineString([
-   [-97.9341, 29.8808],
-   [-97.9350, 29.8823],
-   [-97.9355, 29.8843],
-   [-97.9357, 29.8850],
-   [-97.9358, 29.8858],
-  ]);
-  var riverBuffer = turf.buffer(riverLine, 500, {
-    units: 'feet'
-  });
-
-  L.geoJSON(riverLine, {
-    style: {
-      color: 'blue',
-      weight: 4
-    }
-  }).addTo(map);
-  L.geoJSON(riverBuffer, {
-    style: {
-      color: 'blue',
-      weight: 2,
-      fillColor: 'blue',
-      fillOpacity: 0.25
-    }
-  }).addTo(bufferLayer);
-}
-createRiverBuffer();
-//pointToLineDistance
-function calculateRiverDistance() {
-    var houseBuilding = turf.point([-97.9340, 29.8870]);
-    var river = turf.lineString([
-        [-97.9400, 29.8900],
-        [-97.9380, 29.8870],
-        [-97.9360, 29.8840]
-  ]);
-    var distance = turf.pointToLineDistance(houseBuilding, river, {
-      units: 'miles'
-    });
-    document.getElementById("result").innerHTML =
-        "Distance from the river: " + distance.toFixed(2) + " miles";
-}
-//calculateRiverDistance();
 //Geolocation shi
 let locationMarker;
 let watchId = null;
@@ -133,10 +98,63 @@ function showError(error) {
         "An unknown error occurred.";
   }
   if (watchId !== null) {
-    navigator.geolocation.clearWatch(watchId);
+    navigator.geolocation.clearWatch(WatchId);
     watchId = null;
   }
   locateBtn.textContent = "Track My Location";
+}
+
+//geolocation buufer
+function checkFloodZone(latitude, longitude) {
+    if (!floodZoneData) {
+        document.getElementById("result").textContent =
+            "Flood zone data is still loading.";
+        return;
+    }
+    // Create a point from user's location
+    var userPoint = turf.point([longitude, latitude]);
+    // Create a 500-foot buffer
+    var locationBuffer = turf.buffer(userPoint, 500, {
+        units: 'feet'
+    });
+    // Remove previous buffer and highlighted zones
+    locationBufferLayer.clearLayers();
+    nearbyFloodZonesLayer.clearLayers();
+    // Display buffer on map
+    L.geoJSON(locationBuffer, {
+        style: {
+            color: "#2563eb",
+            weight: 2,
+            fillColor: "#60a5fa",
+            fillOpacity: 0.25
+        }
+    }).addTo(locationBufferLayer);
+
+    // Find flood zones intersecting the buffer
+    var nearbyZones = [];
+    floodZoneData.features.forEach(function(zone) {
+        if (turf.booleanIntersects(locationBuffer, zone)) {
+            nearbyZones.push(zone);
+            L.geoJSON(zone, {
+                style: {
+                    color: "#dc2626",
+                    weight: 3,
+                    fillColor: "#ef4444",
+                    fillOpacity: 0.5
+                }
+            }).addTo(nearbyFloodZonesLayer);
+        }
+    });
+    // Display results
+    if (nearbyZones.length > 0) {
+        document.getElementById("result").textContent =
+            nearbyZones.length +
+            " FEMA flood zone(s) found within 500 feet of your location.";
+    } else {
+        document.getElementById("result").textContent =
+            "No FEMA flood zones found within 500 feet of your location.";
+    }
+    console.log("Nearby flood zones:", nearbyZones);
 }
 
 //San Mo Waterways
@@ -288,11 +306,9 @@ var baseMaps = {
     "OpenStreetMap": osmLayer
 };
 var overlayMaps = {
-    "River": riverLayer,
-    "River Buffer (500 ft)": bufferLayer,
     "Waterways": waterwaysLayer,
     "FEMA Flood Zones": floodZonesLayer,
-    "Roads": roadsLayer
+    "Roads": roadsLayer,
 };
 L.control.layers(baseMaps, overlayMaps, {
     collapsed: true
@@ -305,14 +321,14 @@ L.control.layers(baseMaps, overlayMaps, {
   legend.onAdd = function (map) {
     var div = L.DomUtil.create('div', 'info legend');
     div.innerHTML = `
-      <h4> Legend</h4>
+      <h4> Flood Hazard Legend</h4>
       <div>
           <i style="background: #991b1b"></i>
           Floodway
       </div>
       <div>
           <i style="background: #ef4444"></i>
-          High Risk 
+          High Risk
       </div>
       <div>
           <i style="background: #eab308"></i>

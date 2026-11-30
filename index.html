@@ -6,6 +6,9 @@
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.1/dist/leaflet.css"/>
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,6 +16,7 @@
     <h1>Flood Alert</h1>
   </div>
   <div id = "toolbar">
+    <div id = "search-container"></div>
     <div class="about-us">
       <button class="dropbtn">About Us</button>
       <div class="dropdown-content">
@@ -36,6 +40,7 @@
   </div>
     <script src="https://unpkg.com/leaflet@1.9.1/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
     <script src="map.js"></script>
 </body>
 </html>
