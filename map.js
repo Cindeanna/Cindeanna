@@ -356,7 +356,6 @@ var overlayMaps = {
     "Waterways": waterwaysLayer,
     "FEMA Flood Zones": floodZonesLayer,
     "Roads": roadsLayer,
-    "Address": addressesLayer
     "Addresses Inside Flood Zones": addressesInFloodZonesLayer
 };
 
