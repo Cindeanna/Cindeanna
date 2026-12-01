@@ -43,7 +43,7 @@ body {
 
 .about-container {
   max-width: 900px;
-  margin: 40px auto;
+  margin: 30px auto;
   padding: 0 25px;
 }
 
@@ -53,20 +53,25 @@ body {
   background-color: #f0f7fa;
   border-radius: 25px;
   padding: 35px;
-  margin-botttom: 40px;
+  margin: 25px auto 40px;
+  max-width: 850px;
   text-align: center;
 }
 .project-intro h2 {
-  color: #34586b;
   font-size: 28px;
   margin-top: 0;
 }
+.project-intro h2::after {
+  content: "";
+  width: 60px;
+  height 4px;
+  background-color: #a8d3e3;
+  border-radius: 10px;
+  margin: 15px auto;
+}
 .project-intro p {
-  color: #596f7b;
-  font-size: 16px;
-  line-height: 1.8;
-  max-width: 700px;
-  margin: 20px auto 0;
+  line-height: 28px;
+  margin-top: 0;
 }
 .heading-line {
   width: 60px;
