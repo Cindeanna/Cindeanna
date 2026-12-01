@@ -2,45 +2,161 @@ body {
     padding: 0;
     margin: 0;
 }
-html, body, #map {
-    height: 100%;
-    width: 100%;
+
+#header {
+  background-color: #abd9e9;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
 }
+#header h1 {
+  margin: 0;
+}
+
+#toolbar {
+  background-color: #bdbdbd;
+  min-height: 60px;
+  padding: 5px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+  z-index: 1001;
+}
+#toolbar button {
+    background-color: #f0f0f0;
+    color: black;
+    border: none;
+    width: 250px;
+    height: 45px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#toolbar button:hover {
+    background-color: #ddd;
+}
+/* ABOUT US DROPDOWN */
 .about-us {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 1000;
-
+    position: relative;
 }
-
-.dropbtn {
-  background-color: white;
-  color: black;
-  padding: 10px;
-  border: 1px solid #ccc;
-  cursor: pointer;
-}
-
 .dropdown-content {
-  display: none;
-  position: absolute;
-  right: 0;
-  background-color: white;
-  min-width: 180px;
-  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    min-width: 250px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    z-index: 1002;
 }
-
 .dropdown-content a {
-  display: block;
-  padding: 10px;
-  color: black;
-  text-decoration: none;
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
 }
-
-.dropdown-content a: hover {
-  background-color: #ddd;
+.dropdown-content a:hover {
+    background-color: #ddd;
 }
 .about-us:hover .dropdown-content {
-  display: block;
+    display: block;
+}
+
+#map-container {
+    position: relative;
+    width: 100%;
+}
+
+/* MAP */
+#map {
+    width: 100%;
+    height: calc(100vh - 150px);
+}
+/* Geolocation Button */
+#locateBtn {
+  position: absolute;
+  top:15px;
+  left: 10px;
+  z-index: 1000;
+  background-color: #173b4d;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#locateBtn:hover {
+  background-color: #28627b;
+}
+
+/* GPS location status*/
+#locationStatus {
+  position: absolute;
+  top: 120px;
+  left: 10px;
+  z-index: 1000;
+  background-color: white;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.legend {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    line-height: 24px;
+    color: #333;
+    font-size: 12px;
+}
+.legend h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.legend i {
+    width: 18px;
+    height: 18px;
+    float: left;
+    margin-right: 8px;
+    opacity: 0.8;
+}
+
+/* Search container */
+#search-container {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+}
+/* Search control */
+#search-container .leaflet-control-geocoder {
+    border-radius: 6px;
+    box-shadow: none;
+    background: white;
+}
+/* Search input */
+#search-container .leaflet-control-geocoder-form input {
+    width: 400px;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    background: white;
+    border-radius: 6px;
+}
+/* Hide the extra search icon */
+#search-container .leaflet-control-geocoder-icon {
+    display: none !important;
+}
+/* Keep the search input visible */
+#search-container .leaflet-control-geocoder-form {
+    display: block !important;
 }
