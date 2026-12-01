@@ -165,3 +165,74 @@ footer {
   padding: 20px;
   font-size: 14px;
 }
+
+/*Resources page*/
+
+.resources-container {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 0 25px;
+}
+
+/* Heading */
+
+.resources-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.resources-heading h2 {
+  font-size: 32px;
+  color: #34586b;
+}
+
+.resources-heading h2::after {
+  content: "";
+  display: block;
+  width:60px;
+  height: 4px;
+  background-color: #a8d3e3;
+  border-radius: 10px;
+  margin: 15px auto;
+}
+.resource-heading p {
+  color: #596f7b;
+}
+
+/*Resources section */
+.resources-card {
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 25px;
+}
+
+/*color*/
+.data-sources, .technologies, .safety-resources {
+  background-color: #e2eff5;
+}
+
+/* Section headings*/
+.resource-card h2 {
+  color: #34586b;
+  font-size: 20px;
+  margin-top: 25px;
+}
+
+.resource-card p {
+  color: #596f7b;
+  line-height: 1.6;
+}
+/* Website buttons */
+.resource-card a {
+  display: inline-block;
+  background-color: white;
+  color: #50778c;
+  padding: 10px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.resource-card a:hover {
+  background-color: #34586b;
+  color: white;
+}
