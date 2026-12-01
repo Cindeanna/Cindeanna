@@ -27,8 +27,6 @@ var waterwaysLayer = L.layerGroup().addTo(map);
 var floodZonesLayer = L.layerGroup().addTo(map);
 var roadsLayer = L.layerGroup().addTo(map);
 var addressesLayer = L.layerGroup().addTo(map);
-var floodAddressesLayer = L.layerGroup().addTo(map);
-
 //Geolocation shi
 let locationMarker;
 let watchId = null;
@@ -192,6 +190,44 @@ let roadsData = null;
     console.error("Error loading roads:", error);
   });
 
+  // Living Addresses
+  let addressesData = null;
+  fetch("living_addresses.geojson")
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Could not load living_addresses.geojson");
+      }
+      return response.json();
+    })
+    .then(data => {
+      addressesData = data;
+
+      console.log("Addresses loaded:", addressesData.features.length);
+
+      L.geoJSON(data, {
+        pointToLayer: function(feature, latlng) {
+          return L.circleMarker(latlng, {
+            radius: 5,
+            color: "#ffffff",
+            weight: 1,
+            fillColor: "#16a34a",
+            fillOpacity: 0.9
+          });
+        },
+        onEachFeature: function(feature, layer) {
+          var address = feature.properties.ADDRESS || "Unknown Address";
+
+          layer.bindPopup(
+            "<b>Address:</b> " + address
+          );
+        }
+      }).addTo(addressesLayer);
+
+    })
+    .catch(error => {
+      console.error("Error loading addresses:", error);
+    });
+
 // Map Layers Control
 var baseMaps = {
     "OpenStreetMap": osmLayer
@@ -200,8 +236,8 @@ var overlayMaps = {
     "Waterways": waterwaysLayer,
     "FEMA Flood Zones": floodZonesLayer,
     "Roads": roadsLayer,
-    "All Addresses": addressesLayer,
-    "Addresses in Flood Zones": floodAddressesLayer
+    "Address": addressesLayer
+
 };
 L.control.layers(baseMaps, overlayMaps, {
     collapsed: true
