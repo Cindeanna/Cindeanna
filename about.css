@@ -239,7 +239,7 @@ footer {
   text-decoration: none;
   transition: 0.3s ease;
 }
-.resource-card a:hover {
+.resource-card a: hover {
   background-color: #34586b;
   color: white;
 }
