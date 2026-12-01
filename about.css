@@ -195,15 +195,17 @@ footer {
   border-radius: 10px;
   margin: 15px auto;
 }
-.resource-heading p {
+.resources-heading p {
   color: #596f7b;
 }
 
 /*Resources section */
-.resources-card {
+.resource-card {
+  background-color: #e2eff5;
   padding: 30px;
   margin-bottom: 25px;
   border-radius: 25px;
+  box-sizing: border-box;
 }
 
 /*color*/
@@ -213,6 +215,11 @@ footer {
 
 /* Section headings*/
 .resource-card h2 {
+  color: #34586b;
+  font-size: 26px;
+  margin-top: 0;
+}
+.resource-card h3 {
   color: #34586b;
   font-size: 20px;
   margin-top: 25px;
