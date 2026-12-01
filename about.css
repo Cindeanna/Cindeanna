@@ -75,8 +75,12 @@ margin-bottom: 30px
   display: flex;
   align-items: center;
   gap: 35px;
+  padding: 30px;
   margin-bottom: 25px;
   border-radius: 25px;
+  min-height: 180px;
+  box-sizing: border-box;
+  width: 100%;
   transition: transform 0.3s ease;
 }
 
@@ -101,10 +105,9 @@ margin-bottom: 30px
 .profile-photo {
   width: 150px;
   height: 150px;
-  border-radius: 50%
+  border-radius: 50%;
   object-fit: cover;
   border: 5px solid white;
-  background-color: white;
   flex-shrink: 0;
 }
 
