@@ -118,7 +118,6 @@ fetch("waterways.geojson")
         opacity: 0.9
       }
     }).addTo(waterwaysLayer);
-    checkAddressesInFloodZones();
   })
   .catch(error => {
     console.error("Error loading waterways:", error);
@@ -157,6 +156,7 @@ fetch("floodzones.geojson")
         };
       }
     }).addTo(floodZonesLayer);
+        checkAddressesInFloodZones();
   })
   .catch(error => {
     console.error("Error loading flood zones:", error);
