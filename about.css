@@ -50,10 +50,30 @@ body {
 /* About the project */
 
 .project-intro {
+  background-color: #f0f7fa;
+  border-radius: 25px;
+  padding: 35px;
+  margin-botttom: 40px;
   text-align: center;
-  padding: 25px;
+}
+.project-intro h2 {
+  color: #34586b;
+  font-size: 28px;
+  margin-top: 0;
+}
+.project-intro p {
+  color: #596f7b;
+  font-size: 16px;
   line-height: 1.8;
-  margin-bottom: 25px;
+  max-width: 700px;
+  margin: 20px auto 0;
+}
+.heading-line {
+  width: 60px;
+  height: 4px;
+  background-color: #a8d3e3;
+  border-radius: 10px;
+  margin: 10px auto;
 }
 
 /* Meet the team heading */
