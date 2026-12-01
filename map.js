@@ -358,8 +358,6 @@ var overlayMaps = {
     "Roads": roadsLayer,
     "Addresses Inside Flood Zones": addressesInFloodZonesLayer
 };
-
-};
 L.control.layers(baseMaps, overlayMaps, {
     collapsed: true
 }).addTo(map);
