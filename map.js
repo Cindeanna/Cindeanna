@@ -27,6 +27,9 @@ var waterwaysLayer = L.layerGroup().addTo(map);
 var floodZonesLayer = L.layerGroup().addTo(map);
 var roadsLayer = L.layerGroup().addTo(map);
 var addressesLayer = L.layerGroup().addTo(map);
+var addressesInFloodZonesLayer = L.layerGroup().addTo(map);
+};
+
 //Geolocation shi
 let locationMarker;
 let watchId = null;
@@ -115,6 +118,7 @@ fetch("waterways.geojson")
         opacity: 0.9
       }
     }).addTo(waterwaysLayer);
+    checkAddressesInFloodZones();
   })
   .catch(error => {
     console.error("Error loading waterways:", error);
@@ -213,7 +217,6 @@ function checkFloodZone(latitude, longitude) {
     }
 }
 
-
 // San Marcos Roads
 let roadsData = null;
   fetch("Roads.geojson")
@@ -256,9 +259,7 @@ let roadsData = null;
     })
     .then(data => {
       addressesData = data;
-
       console.log("Addresses loaded:", addressesData.features.length);
-
       L.geoJSON(data, {
         pointToLayer: function(feature, latlng) {
           return L.circleMarker(latlng, {
@@ -271,17 +272,81 @@ let roadsData = null;
         },
         onEachFeature: function(feature, layer) {
           var address = feature.properties.ADDRESS || "Unknown Address";
-
           layer.bindPopup(
             "<b>Address:</b> " + address
           );
         }
       }).addTo(addressesLayer);
-
+      checkAddressesInFloodZones();
     })
     .catch(error => {
       console.error("Error loading addresses:", error);
     });
+
+//addresses in floodzone
+function checkAddressesInFloodZones() {
+    if (!addressesData || !floodZoneData) {
+        console.log("Waiting for address and flood zone data...");
+        return;
+    }
+    addressesInFloodZonesLayer.clearLayers();
+    let addressesInFloodZones = [];
+    addressesData.features.forEach(function(address) {
+        let matchingZone = floodZoneData.features.find(function(zone) {
+            if (!zone.geometry) return false;
+            if (
+                zone.geometry.type !== "Polygon" &&
+                zone.geometry.type !== "MultiPolygon"
+            ) {
+                return false;
+            }
+            return turf.booleanPointInPolygon(address, zone);
+        });
+        if (matchingZone) {
+            let resultFeature = {
+                type: "Feature",
+                geometry: address.geometry,
+                properties: {
+                    ...address.properties,
+                    FLD_ZONE: matchingZone.properties.FLD_ZONE,
+                    ZONE_SUBTY: matchingZone.properties.ZONE_SUBTY
+                }
+            };
+
+            addressesInFloodZones.push(resultFeature);
+        }
+    });
+    L.geoJSON({
+        type: "FeatureCollection",
+        features: addressesInFloodZones
+    }, {
+        pointToLayer: function(feature, latlng) {
+
+            return L.circleMarker(latlng, {
+                radius: 7,
+                color: "#ffffff",
+                weight: 2,
+                fillColor: "#ff0000",
+                fillOpacity: 1
+            });
+        },
+        onEachFeature: function(feature, layer) {
+            layer.bindPopup(
+                "<b>Address:</b> " +
+                (feature.properties.ADDRESS || "Unknown") +
+                "<br><b>FEMA Flood Zone:</b> " +
+                (feature.properties.FLD_ZONE || "Unknown") +
+                "<br><b>Flood Hazard:</b> " +
+                (feature.properties.ZONE_SUBTY || "Unknown")
+            );
+        }
+    }).addTo(addressesInFloodZonesLayer);
+    console.log(
+        "Total addresses inside flood zones:",
+        addressesInFloodZones.length
+    );
+    console.log("Addresses in flood zones:", addressesInFloodZones);
+}
 
 // Map Layers Control
 var baseMaps = {
@@ -292,6 +357,8 @@ var overlayMaps = {
     "FEMA Flood Zones": floodZonesLayer,
     "Roads": roadsLayer,
     "Address": addressesLayer
+    "Addresses Inside Flood Zones": addressesInFloodZonesLayer
+};
 
 };
 L.control.layers(baseMaps, overlayMaps, {
