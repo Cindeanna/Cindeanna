@@ -158,6 +158,61 @@ fetch("floodzones.geojson")
     console.error("Error loading flood zones:", error);
   });
 
+// CHECK IF USER IS INSIDE A FLOOD ZONE
+
+function checkFloodZone(latitude, longitude) {
+
+    // Make sure flood data has loaded
+    if (!floodZoneData || !floodZoneData.features) {
+        locationStatus.textContent =
+            "Flood zone data is still loading. Try again shortly.";
+        return;
+    }
+
+    // Convert user's location into a Turf point
+    var userPoint = turf.point([longitude, latitude]);
+
+    // Find a flood-zone polygon containing the user
+    var matchingZone = floodZoneData.features.find(function(feature) {
+
+        if (!feature.geometry) return false;
+
+        if (
+            feature.geometry.type !== "Polygon" &&
+            feature.geometry.type !== "MultiPolygon"
+        ) {
+            return false;
+        }
+
+        return turf.booleanPointInPolygon(userPoint, feature);
+    });
+
+    // Display the result
+    if (matchingZone) {
+
+        var zone = matchingZone.properties.FLD_ZONE || "Unknown";
+
+        locationStatus.textContent =
+            "WARNING: You are inside a mapped flood zone! FEMA Zone: " + zone;
+
+        locationMarker.bindPopup(
+            "<b>Flood Zone Warning!</b><br>" +
+            "You are inside a mapped flood zone.<br>" +
+            "FEMA Zone: " + zone
+        );
+
+    } else {
+
+        locationStatus.textContent =
+            "You are outside the mapped FEMA flood zones.";
+
+        locationMarker.bindPopup(
+            "<b>No mapped flood zone detected.</b><br>" +
+            "This does not mean the location is free from flood risk."
+        );
+    }
+}
+
 
 // San Marcos Roads
 let roadsData = null;
