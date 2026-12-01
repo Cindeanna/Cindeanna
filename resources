@@ -1,9 +1,89 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Resources</title>
+    <title>Resources - Flood Alert</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="about.css">
 </head>
 
 <body>
+  <!-- Header -->
+  <div id="header">
+    <h1> Flood Alert</h1>
+  </div>
+
+  <!-- Navigation -->
+  <div id="toolbar">
+    <a href="inder.html">Home</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About Us</a>
+  </div>
+
+  <main class="resources-container">
+
+<!-- Intro -->
+
+<section class="resources-heading">
+  <h2>Our Resources</h2>
+  <p>Explore the data, tools, and resources behind Flood Alert.</p>
+</section>
+
+<!-- Data sources -->
+<section class="resource-card data-sources">
+  <h2>Data Sources</>
+  <p>The following resources provide geographic
+    information used in our interactive map.</p>
+<h3>FEMA</h3>
+<p>Flood hazard and floodplain data.</p>
+<a href="https://msc.fema.gov/" target="_blank">Visit website</a>
+
+<h3>OpenStreetMap</h3>
+<p>Basemap and geographic reference information.</p>
+<a href="https://www.openstreetmap.org/" target"_blank">Visit website</a>
+</section>
+
+<!--Tools -->
+<section class="resources-card technologies">
+  <h2>Tools &amp; Technologies</h2>
+  <p>The tools and libraries used to develop our interactive
+    web mapping application.</p>
+
+    <h3>Leaflet</h3>
+    <p>JavaScript library used to create
+      interactive web maps.</p>
+      <a href="https://leafletjs.com/" target"_blank">Visit website</a>
+  <h3>Turf.js</h3>
+  <p>JavaScript library used to perform spatial analysis.</p>
+  <a href="https://turfjs.org/" target_"blank">Visit website</a>
+
+  <h3>Geolocation API</h3>
+  <p>Used to identify the user's geographic location status
+    with their permission.</p>
+  <a href="https://developer.mozilla.org/en-US/docs/web/API/Geolocation_API"
+  target="_blank">Visit website</a>
+</section>
+
+<section class="resource-card safety-resources">
+  <h2>Flood Safety Resources</h2>
+  <p>Additional resources to help users stay informed and prepared for flooding.</p>
+
+  <h3>National Weather Service</h3>
+  <p>Weather forecasts, flood watches, and flood warnings.</p>
+  <a href="https://www.weather.gov/" target"_blank">Visit website</a>
+
+  <h3>Ready.gov</h3>
+  <p>Flood preparedness and safety information.</p>
+  <a href="https://www.ready.gov/floods" target="_blank">Visit website</a>
+  <h3>City of San Marcos</h3>
+  <p>Local information and community resources.</p>
+  <a href="https://www.sanmarcostx.gov/" target="_blank">Visit website</a>
+</section>
+</main>
+
+<!---Footer--->
+<footer>
+  <p>&copy; 2026 Flood Alert | Texas State University</p>
+</footer>
 </body>
 </html>
