@@ -28,7 +28,7 @@ var floodZonesLayer = L.layerGroup().addTo(map);
 var roadsLayer = L.layerGroup().addTo(map);
 var addressesLayer = L.layerGroup().addTo(map);
 var addressesInFloodZonesLayer = L.layerGroup().addTo(map);
-};
+;
 
 //Geolocation shi
 let locationMarker;
